@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiniBook — Mẫu giao diện giống Facebook</title>
+  <style>
+    :root{
+      --bg:#f0f2f5; --card:#fff; --primary:#1877f2; --muted:#65676b; --accent:#e4e6eb;
+      --max-width:1100px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background:var(--bg); color:#050505}
+    .container{max-width:var(--max-width); margin:18px auto; display:grid; grid-template-columns:260px 1fr 300px; gap:18px; padding:0 12px}
+
+    /* Left sidebar */
+    .sidebar, .rightbar{background:var(--card); border-radius:12px; padding:12px; box-shadow:0 1px 2px rgba(0,0,0,0.05)}
+    .me{display:flex; gap:10px; align-items:center}
+    .avatar{width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#6a8cff,#b68bff); color:white; display:flex; align-items:center; justify-content:center; font-weight:700}
+    .nav{margin-top:12px}
+    .nav a{display:flex; gap:10px; align-items:center; padding:8px; border-radius:8px; text-decoration:none; color:inherit}
+    .nav a:hover{background:var(--accent)}
+
+    /* Main feed */
+    .main{display:flex; flex-direction:column; gap:12px}
+    .compose{background:var(--card); padding:12px; border-radius:12px}
+    .compose input[type=text]{width:100%; padding:10px 12px; border-radius:999px; border:1px solid var(--accent); outline:none}
+
+    .card{background:var(--card); border-radius:12px; padding:12px; box-shadow:0 1px 2px rgba(0,0,0,0.05)}
+    .post{display:flex; gap:12px}
+    .post .body{flex:1}
+    .post .meta{display:flex; gap:8px; align-items:center}
+    .post img.media{max-width:100%; border-radius:10px; margin-top:8px}
+    .actions{display:flex; gap:8px; margin-top:8px}
+    .btn{padding:8px 12px; border-radius:8px; cursor:pointer; border:1px solid transparent; background:transparent}
+    .btn.like.active{color:var(--primary); font-weight:600}
+    .stats{color:var(--muted); font-size:13px; margin-top:6px}
+
+    /* Right bar */
+    .friends-list{display:flex; flex-direction:column; gap:8px}
+    .friend{display:flex; gap:10px; align-items:center}
+    .small{width:36px;height:36px;border-radius:50%; background:#ccc; display:flex;align-items:center;justify-content:center;color:white}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .container{grid-template-columns:1fr; padding:12px}
+      .rightbar{display:none}
+      .sidebar{display:flex; justify-content:space-between; align-items:center}
+    }
+
+    /* comment area */
+    .comments{margin-top:10px; display:flex; flex-direction:column; gap:8px}
+    .comment{display:flex; gap:8px; align-items:flex-start}
+    .comment .bubble{background:var(--accent); padding:8px 10px; border-radius:12px}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .link{color:var(--primary); cursor:pointer}
+
+  </style>
+</head>
+<body>
+    <h1>AdeptWEB</h1>
+    <hr />
+    <a href="index.html">Home</a>
+    <a href="contact.html">Contact</a>
+    <a href="mySkill.html">My Skills</a>
+    <a href="fakefb.html">Fake FACEBOOK</a>
+    <hr />
+    <h2>Fake FACEBOOK</h2>
+    <img
+      src="img/hinh4.png"
+      alt="Hình logo Facebook"
+      width="250"
+    />
+    <br />
+  <div class="container">
+    <aside class="sidebar">
+      <div class="me">
+        <div class="avatar">NT</div>
+        <div>
+          <div style="font-weight:700">Nguyên Trương</div>
+          <div class="muted" style="font-size:13px">Xem trang cá nhân</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#"><span>🏠</span> Trang chủ</a>
+        <a href="#"><span>👥</span> Bạn bè</a>
+        <a href="#"><span>💬</span> Tin nhắn</a>
+        <a href="#"><span>🔔</span> Thông báo</a>
+        <a href="#"><span>⚙️</span> Cài đặt</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="compose card" aria-label="Tạo bài viết">
+        <div style="display:flex; gap:10px; align-items:center">
+          <div class="avatar">NT</div>
+          <input id="postText" type="text" placeholder="Bạn đang nghĩ gì?" />
+        </div>
+        <div style="display:flex; gap:8px; margin-top:10px; justify-content:space-between">
+          <div style="display:flex; gap:8px">
+            <button class="btn" id="addImageBtn">🖼️ Ảnh</button>
+            <button class="btn" id="addFeelingBtn">😊 Cảm xúc</button>
+          </div>
+          <button class="btn" id="publishBtn" style="background:var(--primary); color:white;">Đăng</button>
+        </div>
+      </section>
+
+      <section id="feed">
+        <!-- Mẫu bài viết tĩnh -->
+        <article class="card post" data-id="1">
+          <img class="avatar" src="" alt="avatar" style="width:56px;height:56px;" />
+          <div class="body">
+            <div class="meta"><strong>Minh Nguyễn</strong> · <span class="muted">2 giờ</span></div>
+            <div class="content">Hôm nay trời đẹp, đi cà phê nhé mọi người!</div>
+            <img class="media" src="" alt="media" style="display:none"/>
+            <div class="stats">3 lượt thích · 1 bình luận</div>
+            <div class="actions">
+              <button class="btn like">Thích</button>
+              <button class="btn commentBtn">Bình luận</button>
+              <button class="btn shareBtn">Chia sẻ</button>
+            </div>
+            <div class="comments" style="display:none">
+              <div class="comment"><div class="small">AN</div><div class="bubble"><strong>An:</strong> Đi thôi!</div></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <aside class="rightbar">
+      <div class="card" style="padding:12px; margin-bottom:12px">
+        <h3>Gợi ý kết bạn</h3>
+        <div class="friends-list">
+          <div class="friend"><div class="small">LK</div><div><strong>Lan K</strong><div class="muted">5 bạn chung</div></div></div>
+          <div class="friend"><div class="small">PT</div><div><strong>Phương T</strong><div class="muted">2 bạn chung</div></div></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:12px">
+        <h3>Sự kiện</h3>
+        <p class="muted">Không có sự kiện sắp tới.</p>
+      </div>
+    </aside>
+  </div>
+
+  <template id="postTemplate">
+    <article class="card post">
+      <div class="avatar">ME</div>
+      <div class="body">
+        <div class="meta"><strong class="author">You</strong> · <span class="muted time">Vừa xong</span></div>
+        <div class="content"></div>
+        <img class="media" src="" alt="media" style="display:none"/>
+        <div class="stats">0 lượt thích · 0 bình luận</div>
+        <div class="actions">
+          <button class="btn like">Thích</button>
+          <button class="btn commentBtn">Bình luận</button>
+          <button class="btn shareBtn">Chia sẻ</button>
+        </div>
+        <div class="comments" style="display:none"></div>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    // Simple interactive behaviour: publish post, like toggle, show comments
+    const publishBtn = document.getElementById('publishBtn');
+    const postText = document.getElementById('postText');
+    const feed = document.getElementById('feed');
+    const template = document.getElementById('postTemplate');
+
+    publishBtn.addEventListener('click', ()=>{
+      const text = postText.value.trim();
+      if(!text) { alert('Nhập nội dung bài viết.'); return; }
+      const clone = template.content.cloneNode(true);
+      clone.querySelector('.content').textContent = text;
+      clone.querySelector('.author').textContent = 'Bạn';
+      clone.querySelector('.avatar').textContent = 'BT';
+      const article = clone.querySelector('.post');
+      attachPostHandlers(article);
+      feed.insertBefore(article, feed.firstChild);
+      postText.value = '';
+    });
+
+    function attachPostHandlers(postEl){
+      const likeBtn = postEl.querySelector('.like');
+      const commentBtn = postEl.querySelector('.commentBtn');
+      const stats = postEl.querySelector('.stats');
+      const commentsBox = postEl.querySelector('.comments');
+      let likes = 0, comments = 0;
+
+      likeBtn.addEventListener('click', ()=>{
+        likeBtn.classList.toggle('active');
+        likes += likeBtn.classList.contains('active') ? 1 : -1;
+        updateStats();
+      });
+
+      commentBtn.addEventListener('click', ()=>{
+        if(commentsBox.style.display === 'none' || !commentsBox.style.display) commentsBox.style.display = 'flex';
+        const name = prompt('Nhập tên commenter (ví dụ: An)') || 'Khách';
+        const text = prompt('Nội dung bình luận:');
+        if(text){
+          const div = document.createElement('div');
+          div.className = 'comment';
+          div.innerHTML = `<div class="small">${name.slice(0,2).toUpperCase()}</div><div class="bubble"><strong>${name}:</strong> ${escapeHtml(text)}</div>`;
+          commentsBox.appendChild(div);
+          comments++;
+          updateStats();
+        }
+      });
+
+      function updateStats(){
+        stats.textContent = `${likes} lượt thích · ${comments} bình luận`;
+      }
+
+      // simple share button
+      const shareBtn = postEl.querySelector('.shareBtn');
+      shareBtn.addEventListener('click', ()=>{ alert('Chia sẻ (giả lập) — bài viết đã được sao chép vào clipboard'); navigator.clipboard?.writeText(postEl.querySelector('.content').textContent || ''); });
+    }
+
+    // attach handlers to any existing static posts
+    document.querySelectorAll('.post').forEach(p=>attachPostHandlers(p));
+
+    // small utility to avoid XSS in prompt output
+    function escapeHtml(str){ return str.replace(/[&<>\"']/g, (c)=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"})[c]); }
+
+  </script>
+</body>
+</html>
